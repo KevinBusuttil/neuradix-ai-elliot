@@ -127,6 +127,7 @@ comparison, checkpoint scoring, and exact measurement definitions.
 | [docs/roadmap.md](docs/roadmap.md) | Milestones and the concrete next development task |
 | [docs/evaluation.md](docs/evaluation.md) | Fair baselines, controls and acceptance criteria |
 | [docs/m1-evaluation.md](docs/m1-evaluation.md) | Implemented M1 commands, data format and measurement limits |
+| [docs/m1-verification.md](docs/m1-verification.md) | Thirty-run miniature study, validation and inconclusive results |
 | [docs/verification.md](docs/verification.md) | Recorded M0 checks and their limits |
 | [docs/references.md](docs/references.md) | Primary research and implementation sources |
 | [AGENTS.md](AGENTS.md) | Project guidance for future development sessions |

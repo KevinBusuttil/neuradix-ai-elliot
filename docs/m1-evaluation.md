@@ -6,6 +6,8 @@ scores disjoint held-out bytes and synthetic tasks, and measures inference in
 fresh processes. It is research infrastructure, not a useful pretrained assistant
 or evidence of superiority. The [project policy](project-policy.md) still governs
 general-purpose capability, the 8–16 GB inference goal and optional integrations.
+See [the recorded miniature study](m1-verification.md) for local correctness gates
+and the first three-seed results, including the negative task results.
 
 ## Install and reproduce
 

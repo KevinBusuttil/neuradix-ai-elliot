@@ -34,6 +34,8 @@ The M1 engineering harness is implemented in `python/elliot/evaluation/`, with
 offline CI coverage. [M1 usage](m1-evaluation.md) describes the executable subset
 of the requirements below. Elliot's M0 equations, checkpoint contract and Rust
 runtime are unchanged. Baselines are Python-only experimental references.
+The [first recorded study](m1-verification.md) completed 30 miniature runs but
+did not establish a useful architectural advantage or task competence.
 
 The next task is a representative corpus study using predeclared budgets and
 multiple seeds. Tiny fixture runs validate the harness; they do not complete

@@ -64,13 +64,19 @@ def read_records(path):
     with Path(path).open(encoding="utf-8") as handle:
         for line in handle:
             record = json.loads(line)
-            if record.get("format") != "elliot-m1-run-v1":
+            if record.get("format") not in ("elliot-m1-run-v1", "elliot-m1-study-run-v1"):
                 raise ValueError("unsupported run record")
             records.append(record)
     return records
 
 
 def report(records, path):
+    formats = {r["format"] for r in records}
+    if len(formats) > 1:
+        raise ValueError("report cannot mix legacy runs and windowed corpus studies")
+    if formats == {"elliot-m1-study-run-v1"}:
+        from .study import report_study
+        return report_study(records, path)
     groups = defaultdict(list)
     for r in records:
         if r["status"] == "succeeded":
@@ -227,6 +233,14 @@ def run_suite(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
+    study = commands.add_parser("study", help="configured corpus-only training and document-wide sampled evaluation")
+    study.add_argument("--config", type=Path, required=True)
+    study.add_argument("--manifest", type=Path, required=True)
+    study.add_argument("--output", type=Path, required=True)
+    prepare = commands.add_parser("prepare-corpus", help="verify/copy pinned LOCAL files; no network or code execution")
+    prepare.add_argument("--recipe", type=Path, required=True)
+    prepare.add_argument("--source-root", type=Path, required=True)
+    prepare.add_argument("--output", type=Path, required=True)
     run = commands.add_parser("run", help="small controlled suite; no data downloads")
     run.add_argument("--output", type=Path, required=True)
     run.add_argument("--manifest", type=Path)
@@ -262,6 +276,13 @@ def main(argv=None):
     summary.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
+        if args.action == "study":
+            from .study import run_study
+            return run_study(args.config, args.manifest, args.output)
+        if args.action == "prepare-corpus":
+            from .corpus import prepare
+            print(prepare(args.recipe, args.source_root, args.output))
+            return 0
         if args.action == "run":
             return run_suite(args)
         if args.action == "report":

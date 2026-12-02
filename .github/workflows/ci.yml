@@ -41,3 +41,7 @@ jobs:
         run: |
           python -m elliot.evaluation run --profile smoke --output artifacts/m1-ci --lengths 32 --repeats 2 --eval-targets 32 --task-samples 1 --total-seconds 180
           python scripts/check_parity.py --checkpoint artifacts/m1-ci/checkpoints/parameters-elliot-r2-seed7.json
+      - name: Configured corpus study and exported checkpoint parity
+        run: |
+          python -m elliot.evaluation study --config configs/studies/smoke.json --manifest artifacts/m1-ci/fixture/manifest.json --output artifacts/study-ci
+          python scripts/check_parity.py --checkpoint artifacts/study-ci/checkpoints/parameters-elliot-r2-seed7.json

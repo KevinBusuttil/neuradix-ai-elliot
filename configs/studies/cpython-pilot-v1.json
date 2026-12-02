@@ -1,0 +1,105 @@
+{
+  "format": "elliot-study-v1",
+  "label": "cpython-pilot-v1",
+  "models": [
+    {
+      "name": "elliot-r1",
+      "spec": {
+        "family": "elliot",
+        "hidden": 32,
+        "embedding": 16,
+        "depth": 1,
+        "window": 16,
+        "context": 128,
+        "feedforward": 64
+      }
+    },
+    {
+      "name": "elliot-r2",
+      "spec": {
+        "family": "elliot",
+        "hidden": 32,
+        "embedding": 16,
+        "depth": 2,
+        "window": 16,
+        "context": 128,
+        "feedforward": 64
+      }
+    },
+    {
+      "name": "elliot-r4",
+      "spec": {
+        "family": "elliot",
+        "hidden": 32,
+        "embedding": 16,
+        "depth": 4,
+        "window": 16,
+        "context": 128,
+        "feedforward": 64
+      }
+    },
+    {
+      "name": "gru",
+      "spec": {
+        "family": "gru",
+        "hidden": 20,
+        "embedding": 16,
+        "depth": 2,
+        "window": 16,
+        "context": 128,
+        "feedforward": 64
+      }
+    },
+    {
+      "name": "transformer",
+      "spec": {
+        "family": "transformer",
+        "hidden": 16,
+        "embedding": 16,
+        "depth": 2,
+        "window": 16,
+        "context": 128,
+        "feedforward": 64
+      }
+    }
+  ],
+  "reference_model": "elliot-r2",
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "budget_kinds": [
+    "parameters",
+    "matrix_compute_proxy"
+  ],
+  "training": {
+    "reference_targets": 8192,
+    "chunk_targets": 32,
+    "sequence_targets": 256,
+    "learning_rate": 0.003,
+    "curve_fractions": [
+      0.25,
+      1.0
+    ]
+  },
+  "evaluation": {
+    "window_targets": 128,
+    "windows_per_document": 4,
+    "warmup_targets": 32,
+    "seed": 29,
+    "task_samples": 3
+  },
+  "measurement": {
+    "prompt_lengths": [
+      128,
+      512
+    ],
+    "generated_bytes": 16,
+    "repeats": 3
+  },
+  "limits": {
+    "worker_seconds": 180,
+    "total_seconds": 1800
+  }
+}

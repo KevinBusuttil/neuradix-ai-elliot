@@ -1,0 +1,216 @@
+{
+  "format": "elliot-local-corpus-recipe-v1",
+  "label": "cpython-3.12.0-programming-pilot-v1",
+  "upstream_repository": "https://github.com/python/cpython",
+  "upstream_tag": "v3.12.0",
+  "upstream_commit": "0fb18b02c8ad56299d6a2910be0bab8ad601ef24",
+  "attribution": "Selected CPython 3.12.0 source and documentation files. Copyright 2001-2023 Python Software Foundation and contributors; earlier copyrights are retained in the upstream notices. Files are copied byte-for-byte, with no text modifications, and assigned document-level train/validation/test splits for a narrow research pilot. LICENSE, Doc/license.rst and Doc/copyright.rst are preserved in notices/. No source code is executed. Upstream: https://github.com/python/cpython/tree/0fb18b02c8ad56299d6a2910be0bab8ad601ef24. This recipe does not assign a license to Elliot code or weights.",
+  "documents": [
+    {
+      "path": "Doc/tutorial/appetite.rst",
+      "sha256": "c5766ddd864601b50b54a1882f2fbec67945d421339ddea67cd545d3b0ffad55",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/tutorial/appetite.rst",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "documentation",
+      "split": "train"
+    },
+    {
+      "path": "Doc/tutorial/introduction.rst",
+      "sha256": "2a2bba97766cd2d161513975b3ba1123978647cebab19ad5d5e1a3e4491bc787",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/tutorial/introduction.rst",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "documentation",
+      "split": "train"
+    },
+    {
+      "path": "Doc/tutorial/controlflow.rst",
+      "sha256": "23844cf6d42e67063c7ef9354a2529da7c0b02266e46d9d3823d5f6c0f1b7809",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/tutorial/controlflow.rst",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "documentation",
+      "split": "train"
+    },
+    {
+      "path": "Doc/tutorial/datastructures.rst",
+      "sha256": "eddd812992aa24ed1c213b8fb1ab6ff43197352c4b8df6d1586438fd8e1cfa52",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/tutorial/datastructures.rst",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "documentation",
+      "split": "train"
+    },
+    {
+      "path": "Doc/tutorial/modules.rst",
+      "sha256": "05cae16853afbe75e901f26bfd66a0e2c36a64c2631997cc2bbc33d2f22a4380",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/tutorial/modules.rst",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "documentation",
+      "split": "train"
+    },
+    {
+      "path": "Doc/tutorial/inputoutput.rst",
+      "sha256": "2fb6533d10638f2e16a0d8a0fd3743fa5281450992b44936b9f72d756cd4f194",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/tutorial/inputoutput.rst",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "documentation",
+      "split": "train"
+    },
+    {
+      "path": "Doc/tutorial/errors.rst",
+      "sha256": "0c09ca192cd9a88c2d60362f78a51915d8957dd4e8bbc5947dc48d036e96166a",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/tutorial/errors.rst",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "documentation",
+      "split": "train"
+    },
+    {
+      "path": "Doc/tutorial/classes.rst",
+      "sha256": "6c4a8fd872dbb07ff76f3d09bb73dfa2edf9634abd4b0d68206606d4c230b997",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/tutorial/classes.rst",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "documentation",
+      "split": "train"
+    },
+    {
+      "path": "Doc/tutorial/stdlib.rst",
+      "sha256": "4f6bc514620c5c6298a699064b94562268eba56486acc5f4360bad4589886021",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/tutorial/stdlib.rst",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "documentation",
+      "split": "validation"
+    },
+    {
+      "path": "Doc/tutorial/stdlib2.rst",
+      "sha256": "59def21a3170a29c8a623b97fe327983657e4dae02d252d28ff6a33c8120b141",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/tutorial/stdlib2.rst",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "documentation",
+      "split": "validation"
+    },
+    {
+      "path": "Doc/tutorial/floatingpoint.rst",
+      "sha256": "05b090d188d5a088dd111586d648c76a129a37ceded7dcfe247e644a8fc0b439",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/tutorial/floatingpoint.rst",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "documentation",
+      "split": "test"
+    },
+    {
+      "path": "Doc/tutorial/venv.rst",
+      "sha256": "cddbb3a66998a0832d8a5e592f08a37aa465ce34094af942713dae171d480fee",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/tutorial/venv.rst",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "documentation",
+      "split": "test"
+    },
+    {
+      "path": "Lib/bisect.py",
+      "sha256": "f1cf7b85fc36b5da249813fc5ab97d9464f8cc1bc817f7146206fa2713e35999",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/bisect.py",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "python_source",
+      "split": "train"
+    },
+    {
+      "path": "Lib/heapq.py",
+      "sha256": "6d43277e5c76fc0f073cd388fcff852d14d068f6bb6d4886c340f8b75a1229a9",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/heapq.py",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "python_source",
+      "split": "train"
+    },
+    {
+      "path": "Lib/functools.py",
+      "sha256": "cca971c456e1bec8b751aecdf41466f34dbf72321ee0840627280ba2ccf9d033",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/functools.py",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "python_source",
+      "split": "train"
+    },
+    {
+      "path": "Lib/fractions.py",
+      "sha256": "8e8332fbb22d666ee48e1aae31d7e1c19a2508c0e3ceb5e9f7f043efbe529a08",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/fractions.py",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "python_source",
+      "split": "train"
+    },
+    {
+      "path": "Lib/statistics.py",
+      "sha256": "b9ef01a757de37e9fbf13d32beeb9530c8271582cabec4998226dcb7e0613cd0",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/statistics.py",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "python_source",
+      "split": "train"
+    },
+    {
+      "path": "Lib/textwrap.py",
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/textwrap.py",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "python_source",
+      "split": "train"
+    },
+    {
+      "path": "Lib/reprlib.py",
+      "sha256": "580982afd3002b3568f859e0e0416c0e2cf06c2a9a476ec4867d9ba0a5294943",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/reprlib.py",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "python_source",
+      "split": "train"
+    },
+    {
+      "path": "Lib/keyword.py",
+      "sha256": "18c2be738c04ad20ad375f6a71db34b3823c7f40b0340f5294d0e89f3c9b093b",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/keyword.py",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "python_source",
+      "split": "train"
+    },
+    {
+      "path": "Lib/string.py",
+      "sha256": "24aeae1f0526250f442022022bf98df9a823b1cb330543ee79e70e44907462e9",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/string.py",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "python_source",
+      "split": "validation"
+    },
+    {
+      "path": "Lib/enum.py",
+      "sha256": "9e9f85eb4e80c1ce36725e246d045dd3944582636220294135a67436077f993d",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/enum.py",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "python_source",
+      "split": "validation"
+    },
+    {
+      "path": "Lib/calendar.py",
+      "sha256": "33902e316ef7f4f7e1c686767a124a98b7ac4c7562ae921aa40d5b1a10066a00",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/calendar.py",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "python_source",
+      "split": "test"
+    },
+    {
+      "path": "Lib/copy.py",
+      "sha256": "cbd25547933176fcf6bb05c2adc9f4796d15ac20b9b82dcf890daea7203daeab",
+      "source": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/copy.py",
+      "license": "PSF License Version 2; historical and documentation notices preserved in notices/",
+      "domain": "python_source",
+      "split": "test"
+    }
+  ],
+  "notices": [
+    {
+      "path": "LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    {
+      "path": "Doc/license.rst",
+      "sha256": "127cdab813c8caaaeb307b278892e82f4cd3427995663b5366c1bb53984a9055"
+    },
+    {
+      "path": "Doc/copyright.rst",
+      "sha256": "9e5e6634a7f5444dd83da55ccb265bac825abf72ecddccf7e394f284636bd9df"
+    }
+  ]
+}

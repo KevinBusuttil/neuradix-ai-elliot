@@ -37,8 +37,23 @@ runtime are unchanged. Baselines are Python-only experimental references.
 The [first recorded study](m1-verification.md) completed 30 miniature runs but
 did not establish a useful architectural advantage or task competence.
 
-The next task is a representative corpus study using predeclared budgets and
-multiple seeds. Tiny fixture runs validate the harness; they do not complete
+[Configured corpus studies](m1-corpus-studies.md) now support balanced bounded
+training windows, evaluation across every held-out document, domain scores,
+validation learning curves and an attention-aware matrix-compute proxy. A pinned
+local recipe selects Python documentation and source for a narrow programming
+pilot. This advances M1 experimentation; broader language/coding evidence and full
+compute matching remain necessary before judging the architecture or moving to M2.
+
+The [30-run CPython pilot](m1-corpus-verification.md) completed successfully and
+showed held-out byte learning. It did not demonstrate an efficiency advantage:
+the GRU achieved lower loss and faster inference under the approximate matrix
+budget. The result supports continuing controlled M1 research, not declaring the
+architecture ready or adding adaptive computation yet.
+
+The next task is broader documented language data, a separately evaluated task
+curriculum and executable coding tasks, followed by larger/tuned matched candidates
+using predeclared budgets and multiple seeds. Tiny fixture and narrow pilot runs
+do not complete
 M1's scientific acceptance gate or justify advancing to M2. Full compute matching,
 broader language/coding tasks, baseline tuning and target-device measurements
 remain open. Preserve these requirements when extending the harness:

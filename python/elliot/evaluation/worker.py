@@ -43,10 +43,10 @@ def environment():
 def execute(request):
     torch.set_num_threads(positive(request.get("threads", 1), "threads", 32))
     action = request["action"]
-    if action not in ("train", "evaluate", "measure"):
+    if action not in ("train", "evaluate", "measure", "study_train"):
         raise ValueError("unknown worker action")
     load_start = time.perf_counter()
-    if action == "train":
+    if action in ("train", "study_train"):
         spec = ModelSpec(**request["spec"])
         model = make_model(spec, request["seed"])
     else:
@@ -57,7 +57,11 @@ def execute(request):
               "parameter_tensor_bytes": sum(p.numel() * p.element_size() for p in model.parameters()),
               "buffer_tensor_bytes": sum(p.numel() * p.element_size() for p in model.buffers()),
               "load_seconds": time.perf_counter() - load_start, "load_peak_rss": os_peak_rss()}
-    if action in ("train", "evaluate"):
+    if action == "study_train":
+        from .study import execute_training
+        result.update(execute_training(model, spec, request))
+        result["checkpoint_sha256"] = checkpoint_identity(Path(request["checkpoint"]))
+    elif action in ("train", "evaluate"):
         corpus = load_corpus(request["manifest"], request.get("split_seed", 0))
         if request.get("expected_corpus_sha256", corpus.sha256) != corpus.sha256:
             raise ValueError("corpus identity changed between workers")

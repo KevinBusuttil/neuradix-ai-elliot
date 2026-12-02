@@ -28,10 +28,20 @@ M0 checks validate mechanics and trainability. A decreasing loss on a repeated
 synthetic string is not a language benchmark or evidence of reasoning ability.
 No later milestone is complete merely because its interfaces have been sketched.
 
-## Immediate next development task: M1 evaluation harness
+## M1 implementation status and next research task
 
-Start from the accepted M0 contract and establish a reproducible experiment before
-increasing model size. Implement the following as a separate reviewable change:
+The M1 engineering harness is implemented in `python/elliot/evaluation/`, with
+offline CI coverage. [M1 usage](m1-evaluation.md) describes the executable subset
+of the requirements below. Elliot's M0 equations, checkpoint contract and Rust
+runtime are unchanged. Baselines are Python-only experimental references.
+The [first recorded study](m1-verification.md) completed 30 miniature runs but
+did not establish a useful architectural advantage or task competence.
+
+The next task is a representative corpus study using predeclared budgets and
+multiple seeds. Tiny fixture runs validate the harness; they do not complete
+M1's scientific acceptance gate or justify advancing to M2. Full compute matching,
+broader language/coding tasks, baseline tuning and target-device measurements
+remain open. Preserve these requirements when extending the harness:
 
 1. Add a streaming data loader for explicitly supplied, appropriately licensed
    UTF-8 data. Record provenance and content hashes. Separate train/validation/test

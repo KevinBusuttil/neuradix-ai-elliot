@@ -8,8 +8,9 @@ training the neural model itself. The first milestone, **M0**, is a small runnab
 prototype that lets us test the mathematics, training, state handling, and
 cross-language agreement before attempting meaningful-scale language learning.
 
-**Current status:** research foundation. It can train from scratch and run the
-same exported weights in both languages. It is not a pretrained assistant, and
+**Current status:** M0 research foundation plus an M1 controlled-evaluation
+harness. It can train from scratch, compare small recurrent and Transformer
+baselines, and run Elliot's exported weights in both languages. It is not a pretrained assistant, and
 no superiority, novel-architecture, or GPT-class capability claim has been proved.
 
 ## Project policy
@@ -52,7 +53,7 @@ python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -e .
+python -m pip install -e '.[evaluation]'
 python -m unittest discover -s python/tests -v
 python -m elliot train-smoke --steps 80 --output artifacts/smoke.json
 python -m elliot inspect artifacts/smoke.json
@@ -99,6 +100,23 @@ trajectories at depths 1, 2, and 4, including local-window eviction. The parity
 script compares every logit and hidden-state value with float32 tolerances;
 matching decoded text alone is insufficient.
 
+## Quick start: M1 evaluation
+
+Run the bounded, offline smoke suite for Elliot R=1/2/4, a GRU, and a causal
+Transformer. It creates its own tiny authored fixture when no manifest is given:
+
+```bash
+python -m elliot.evaluation run --profile smoke --output artifacts/m1-smoke
+python scripts/check_parity.py --checkpoint artifacts/m1-smoke/checkpoints/parameters-elliot-r2-seed7.json
+```
+
+The output contains checkpoints, machine-readable records and `report.md`.
+It measures held-out byte loss, generated task answers, and fresh-process memory
+and latency. The fixture establishes mechanics only. Use a documented local
+corpus for a meaningful study; no dataset or model is downloaded automatically.
+See [M1 usage and limits](docs/m1-evaluation.md) for manifests, a three-seed
+comparison, checkpoint scoring, and exact measurement definitions.
+
 ## Project map
 
 | Location | Purpose |
@@ -108,6 +126,8 @@ matching decoded text alone is insufficient.
 | [docs/model-format.md](docs/model-format.md) | Exact equations, weight shapes and versioned checkpoint contract |
 | [docs/roadmap.md](docs/roadmap.md) | Milestones and the concrete next development task |
 | [docs/evaluation.md](docs/evaluation.md) | Fair baselines, controls and acceptance criteria |
+| [docs/m1-evaluation.md](docs/m1-evaluation.md) | Implemented M1 commands, data format and measurement limits |
+| [docs/m1-verification.md](docs/m1-verification.md) | Thirty-run miniature study, validation and inconclusive results |
 | [docs/verification.md](docs/verification.md) | Recorded M0 checks and their limits |
 | [docs/references.md](docs/references.md) | Primary research and implementation sources |
 | [AGENTS.md](AGENTS.md) | Project guidance for future development sessions |
@@ -115,13 +135,13 @@ matching decoded text alone is insufficient.
 | `crates/elliot-runtime/` | Rust scalar inference and CLI |
 | `configs/`, `fixtures/`, `scripts/` | Tiny configuration, shared vectors and parity check |
 
-## Next milestone
+## Next research step
 
-Build the **M1 evaluation harness**: held-out byte-language data, a causal
-Transformer baseline, a simple recurrent baseline, a one-step Elliot ablation,
-and measured quality/memory/latency curves. Test parameter-matched and
-compute-matched scenarios separately. Increase scale only when experiments
-justify it. See [the implementation roadmap](docs/roadmap.md).
+Use the **M1 evaluation harness** on representative, documented text with larger
+predeclared training budgets. The current harness includes parameter matching
+and a separate dense-linear compute proxy; the latter does not match full FLOPs.
+Repeated quality/memory/latency evidence is required before advancing to adaptive
+computation or increasing scale. See [the implementation roadmap](docs/roadmap.md).
 
 Existing research already explores recurrent depth, bounded recurrent state and
 latent computation. Elliot's value must be demonstrated by experiments. The

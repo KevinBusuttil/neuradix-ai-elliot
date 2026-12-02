@@ -1,7 +1,10 @@
 # Evaluation protocol
 
-Status: acceptance criteria and planned experiments, **not measured capability
-results**. M0 implements the equations in [model-format.md](model-format.md).
+Status: research protocol. The CPU M1 harness now implements the first controlled
+comparisons; see [commands and limitations](m1-evaluation.md). Its miniature
+fixture is **not evidence of useful language or reasoning capability**. In
+particular, the dense-linear compute proxy is not a full FLOP match. The broader
+criteria below remain the research target. M0 implements the equations in [model-format.md](model-format.md).
 Passing M0 demonstrates a working research foundation; it does not demonstrate
 general reasoning, architectural superiority, or a useful pretrained LLM.
 

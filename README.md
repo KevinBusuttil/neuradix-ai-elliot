@@ -12,6 +12,17 @@ cross-language agreement before attempting meaningful-scale language learning.
 same exported weights in both languages. It is not a pretrained assistant, and
 no superiority, novel-architecture, or GPT-class capability claim has been proved.
 
+## Project policy
+
+Future implementation follows the [Elliot project policy](docs/project-policy.md):
+a general-purpose low-RAM core for everyday use and software programming, with
+optional application integrations including the Neuradix Robotics Platform.
+The initial inference target is an ordinary 8–16 GB computer, with local SSD
+allowed and minimal extra delay. These are research goals, not measured results.
+
+Developers and coding agents must read [AGENTS.md](AGENTS.md) before making
+implementation changes. [CLAUDE.md](CLAUDE.md) points to the same instructions.
+
 ## The first model
 
 - Factorized byte embeddings with a tied next-token readout.
@@ -92,6 +103,7 @@ matching decoded text alone is insufficient.
 
 | Location | Purpose |
 | --- | --- |
+| [docs/project-policy.md](docs/project-policy.md) | Canonical product, resource and integration policy |
 | [docs/architecture.md](docs/architecture.md) | Implemented design, memory formulas, limits and future experiments |
 | [docs/model-format.md](docs/model-format.md) | Exact equations, weight shapes and versioned checkpoint contract |
 | [docs/roadmap.md](docs/roadmap.md) | Milestones and the concrete next development task |

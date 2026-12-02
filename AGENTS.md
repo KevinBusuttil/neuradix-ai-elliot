@@ -2,13 +2,26 @@
 
 This repository is part of the Neuradix AI Efficient LLM Elliot project.
 
+## Required project policy
+
+Read [docs/project-policy.md](docs/project-policy.md) before implementing or
+changing Elliot. It is the canonical direction for the shared general-purpose
+core, coding use, optional robotics add-on, 8–16 GB local inference target,
+minimal extra delay, resource accounting and evidence requirements.
+
+Keep Elliot Core independent of application integrations. Keep integration with
+the Neuradix Robotics Platform optional in both directions. General capability
+must remain an evaluation objective when developing specialist features.
+Use the pull-request checklist and identify any deliberate policy change.
+
 ## Project direction
 
 Elliot researches a language-model architecture with explicitly bounded inference
 state and a shared recurrent computation core. Python and Rust implement the same
 model contract: Python is the training and experimental reference; Rust is the
-portable inference implementation. Read `docs/architecture.md`,
-`docs/model-format.md`, and `docs/roadmap.md` before changing the model.
+portable inference implementation. When working on a branch containing the model,
+read `docs/architecture.md`, `docs/model-format.md`, and `docs/roadmap.md` before
+changing it. The policy does not itself declare the model or integrations ready.
 
 - Train Elliot's own weights. Treat existing models as research references or
   evaluation baselines. Preserve the goal of an original architecture experiment.

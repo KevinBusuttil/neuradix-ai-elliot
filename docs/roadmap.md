@@ -5,6 +5,14 @@ The objective is a trainable efficient language-model architecture in Python
 and Rust. A hosted-model wrapper, a quantized existing LLM, or tool orchestration
 alone does not complete this objective.
 
+## Governing policy
+
+Read [project-policy.md](project-policy.md) before implementing a milestone.
+Elliot remains a general-purpose model for language, reasoning and programming.
+General-assistant and coding interfaces and an optional Robotics Platform add-on
+share the core; both projects remain independently usable. These integrations
+need their own evidence and do not replace M1's controlled core evaluation.
+
 ## Milestones
 
 | Milestone | Work | Evidence required to advance |
@@ -53,8 +61,13 @@ The first result may show Elliot is worse; that is useful research evidence.
 
 ## Decisions that depend on evidence or owner input
 
-- Deployment RAM, CPU/GPU, supported OS, concurrency and acceptable latency are
-  not yet specified. M0 does not assume a particular personal computer.
+- The initial inference target is now an ordinary computer with 8–16 GB system
+  RAM. Local SSD is allowed and only minimal extra delay is acceptable. Exact
+  CPU/GPU, available application RAM, OS, concurrency and absolute latency limits
+  still need specification and measurement. Training resources are separate.
+- Optional robotics deployment adds perception/planning/control memory, power,
+  deadlines and offline-operation requirements. A desktop fit is not evidence
+  of onboard qualification; follow the policy's integration and validation rules.
 - Corpus choice, data license, budget for meaningful training, and target tasks
   remain to be selected before any large training job.
 - Python trains the first reference model; Rust initially runs the exact forward

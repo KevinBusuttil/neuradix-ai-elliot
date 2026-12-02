@@ -1,5 +1,9 @@
 # Elliot architecture
 
+The [project policy](project-policy.md) governs general-purpose capability,
+deployment goals and optional integration boundaries. This document describes the
+implemented mathematical architecture and its current evidence.
+
 ## Purpose and status
 
 Neuradix AI Efficient LLM Elliot investigates whether a language model can obtain
@@ -12,8 +16,10 @@ The broad design combines parameter sharing across computation steps, a fixed
 local window, recurrent state, and eventually experiments with selective memory.
 Each component must earn its place through measurement. The project has no
 validated claim of novel architecture, superiority to Transformers, or GPT-class
-capability. Earlier conversational RAM and GPT-5.5 performance estimates were
-hypothetical and are not project requirements or forecasts.
+capability. Earlier estimates of achievable RAM or GPT-5.5 performance were
+hypothetical, not forecasts. The confirmed hardware target and broad capability
+objective are recorded in the project policy; they are research requirements,
+not measured results.
 
 ## Implemented M0 computation
 

@@ -1,0 +1,7 @@
+{
+  "vocab_size": 256,
+  "embedding_dim": 16,
+  "hidden_dim": 32,
+  "window_size": 16,
+  "recurrent_steps": 2
+}

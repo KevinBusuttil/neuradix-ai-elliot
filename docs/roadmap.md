@@ -50,10 +50,16 @@ the GRU achieved lower loss and faster inference under the approximate matrix
 budget. The result supports continuing controlled M1 research, not declaring the
 architecture ready or adding adaptive computation yet.
 
-The next task is broader documented language data, a separately evaluated task
-curriculum and executable coding tasks, followed by larger/tuned matched candidates
-using predeclared budgets and multiple seeds. Tiny fixture and narrow pilot runs
-do not complete
+[Task curriculum studies](m1-task-curriculum.md) now support answer-only synthetic
+task training, separate validation/test examples, harder held-out lengths/ranges,
+and a bounded formula-translation coding exercise. The paired configurations
+compare corpus-only and mixed training with larger parameter-matched candidates,
+while retaining language quality and complete prompt-input accounting. Formula
+checks do not replace general programming or repository-level evaluation.
+
+The next task is broader documented language data, richer independently evaluated
+reasoning/coding tasks, and baseline tuning using predeclared budgets and multiple
+seeds. Tiny fixture and narrow pilot runs do not complete
 M1's scientific acceptance gate or justify advancing to M2. Full compute matching,
 broader language/coding tasks, baseline tuning and target-device measurements
 remain open. Preserve these requirements when extending the harness:

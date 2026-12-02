@@ -123,6 +123,11 @@ curves and a pinned local-data recipe for a narrow Python documentation/code pil
 The [30-run pilot results](docs/m1-corpus-verification.md) show held-out byte
 learning but no demonstrated efficiency advantage; M1 research remains open.
 
+[Task curricula](docs/m1-task-curriculum.md) add answer-only task training,
+separate unseen/harder task tests and a restricted arithmetic-code exercise.
+Paired corpus-only/mixed configurations retain language evaluation and count
+prompt processing in the input and compute budgets.
+
 ## Project map
 
 | Location | Purpose |
@@ -136,6 +141,7 @@ learning but no demonstrated efficiency advantage; M1 research remains open.
 | [docs/m1-corpus-studies.md](docs/m1-corpus-studies.md) | Configurable longer studies, document coverage and pinned local data |
 | [docs/m1-verification.md](docs/m1-verification.md) | Thirty-run miniature study, validation and inconclusive results |
 | [docs/m1-corpus-verification.md](docs/m1-corpus-verification.md) | Thirty-run CPython pilot, measured learning and baseline comparison |
+| [docs/m1-task-curriculum.md](docs/m1-task-curriculum.md) | Mixed task training, held-out tests and a paired larger-model study |
 | [docs/verification.md](docs/verification.md) | Recorded M0 checks and their limits |
 | [docs/references.md](docs/references.md) | Primary research and implementation sources |
 | [AGENTS.md](AGENTS.md) | Project guidance for future development sessions |

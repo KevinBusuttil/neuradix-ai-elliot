@@ -45,3 +45,7 @@ jobs:
         run: |
           python -m elliot.evaluation study --config configs/studies/smoke.json --manifest artifacts/m1-ci/fixture/manifest.json --output artifacts/study-ci
           python scripts/check_parity.py --checkpoint artifacts/study-ci/checkpoints/parameters-elliot-r2-seed7.json
+      - name: Task curriculum and larger-checkpoint parity
+        run: |
+          python -m elliot.evaluation study --config configs/studies/curriculum-smoke.json --manifest artifacts/m1-ci/fixture/manifest.json --output artifacts/curriculum-ci
+          python scripts/check_parity.py --checkpoint artifacts/curriculum-ci/checkpoints/parameters-elliot-r2-seed7.json

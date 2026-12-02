@@ -127,6 +127,9 @@ learning but no demonstrated efficiency advantage; M1 research remains open.
 separate unseen/harder task tests and a restricted arithmetic-code exercise.
 Paired corpus-only/mixed configurations retain language evaluation and count
 prompt processing in the input and compute budgets.
+The [18-run comparison](docs/m1-curriculum-verification.md) found very limited
+task success and worse language loss with the tested mixture; reliable reasoning
+and an overall efficiency advantage remain unproved.
 
 ## Project map
 
@@ -142,6 +145,7 @@ prompt processing in the input and compute budgets.
 | [docs/m1-verification.md](docs/m1-verification.md) | Thirty-run miniature study, validation and inconclusive results |
 | [docs/m1-corpus-verification.md](docs/m1-corpus-verification.md) | Thirty-run CPython pilot, measured learning and baseline comparison |
 | [docs/m1-task-curriculum.md](docs/m1-task-curriculum.md) | Mixed task training, held-out tests and a paired larger-model study |
+| [docs/m1-curriculum-verification.md](docs/m1-curriculum-verification.md) | Eighteen-run curriculum comparison, language trade-off and limits |
 | [docs/verification.md](docs/verification.md) | Recorded M0 checks and their limits |
 | [docs/references.md](docs/references.md) | Primary research and implementation sources |
 | [AGENTS.md](AGENTS.md) | Project guidance for future development sessions |
@@ -151,8 +155,8 @@ prompt processing in the input and compute budgets.
 
 ## Next research step
 
-Broaden the **M1 corpus study** beyond the narrow programming pilot, with larger
-predeclared training budgets and separately evaluated task training. The harness
+Diagnose the **M1 curriculum study's** low task accuracy and language trade-off,
+with validation-selected training controls and broader documented data. The harness
 includes parameter matching and a separate attention-aware matrix-compute proxy;
 the latter does not match full FLOPs.
 Repeated quality/memory/latency evidence is required before advancing to adaptive

@@ -57,6 +57,12 @@ compare corpus-only and mixed training with larger parameter-matched candidates,
 while retaining language quality and complete prompt-input accounting. Formula
 checks do not replace general programming or repository-level evaluation.
 
+The [18-run paired result](m1-curriculum-verification.md) improved teacher-forced
+answer prediction but produced only isolated exact answers and worse language
+loss with the tested mixture. Diagnose training-versus-held-out task accuracy,
+validation-selected optimization and corpus/answer exposure before choosing a
+core ablation. This result does not justify M2 or a useful-assistant claim.
+
 The next task is broader documented language data, richer independently evaluated
 reasoning/coding tasks, and baseline tuning using predeclared budgets and multiple
 seeds. Tiny fixture and narrow pilot runs do not complete

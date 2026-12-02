@@ -135,6 +135,11 @@ prefix-consistent mixtures, compute budgets including prompts, generation versus
 teacher forcing, restricted expression semantics and full command/report behavior.
 CI checks the larger exported Elliot checkpoint against Rust.
 
+The paired pilot completed all 18 runs. See [the measured comparison](m1-curriculum-verification.md)
+for source identities, all individual outcomes and resource limits. The tested
+mixture improved answer-prediction loss but generated very few correct task answers
+and worsened language loss at the fixed input budget.
+
 ## Remaining research gates
 
 This increment adds a trained-task diagnostic, a narrow functional coding check,

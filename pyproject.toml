@@ -9,8 +9,12 @@ description = "Experimental bounded-state recurrent language model: Python refer
 requires-python = ">=3.10"
 dependencies = ["torch>=2.2,<3"]
 
+[project.optional-dependencies]
+evaluation = ["psutil>=5.9"]
+
 [project.scripts]
 elliot = "elliot.cli:main"
+elliot-eval = "elliot.evaluation.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "python"}

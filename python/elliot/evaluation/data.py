@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+import re
 
 SPLITS = ("train", "validation", "test")
 MAX_MANIFEST = 8 * 1024 * 1024
@@ -48,6 +49,7 @@ class Document:
     size: int
     license: str
     source: str
+    domain: str = "unspecified"
 
 
 @dataclass(frozen=True)
@@ -73,7 +75,8 @@ class Corpus:
                 "split_seed": self.seed, "label": self.label,
                 "documents": [{"id": d.identifier, "split": d.split,
                                "sha256": d.sha256, "bytes": d.size,
-                               "license": d.license, "source": d.source}
+                               "license": d.license, "source": d.source,
+                               "domain": d.domain}
                               for d in self.documents],
                 "limits": {"manifest_bytes": MAX_MANIFEST,
                            "document_bytes": MAX_DOCUMENT, "documents": MAX_DOCUMENTS},
@@ -112,14 +115,20 @@ def load_corpus(path: str | Path, seed: int = 0) -> Corpus:
             raise ValueError("unknown document split")
         if sha in content_splits and content_splits[sha] != split:
             raise ValueError("identical document content crosses splits")
+        domain = item.get("domain", "unspecified")
+        if not isinstance(domain, str) or not re.fullmatch(r"[a-z][a-z0-9_-]{0,31}", domain):
+            raise ValueError("invalid document domain")
+        if "sha256" in item and item["sha256"] != sha:
+            raise ValueError(f"document differs from pinned sha256: {item['id']}")
         content_splits[sha] = split
         documents.append(Document(item["id"], local, split, sha, size,
-                                  item["license"], item["source"]))
+                                  item["license"], item["source"], domain))
     if {d.split for d in documents} != set(SPLITS):
         raise ValueError("every split needs at least one document; supply explicit splits for small corpora")
     documents.sort(key=lambda d: d.identifier)
     identity = [{"id": d.identifier, "split": d.split, "sha256": d.sha256,
-                 "license": d.license, "source": d.source} for d in documents]
+                 "license": d.license, "source": d.source,
+                 **({"domain": d.domain} if d.domain != "unspecified" else {})} for d in documents]
     return Corpus(tuple(documents), digest_bytes(json.dumps(identity, sort_keys=True).encode()),
                   digest_bytes(raw), seed, str(data.get("label", "user_supplied")))
 

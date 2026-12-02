@@ -117,6 +117,10 @@ corpus for a meaningful study; no dataset or model is downloaded automatically.
 See [M1 usage and limits](docs/m1-evaluation.md) for manifests, a three-seed
 comparison, checkpoint scoring, and exact measurement definitions.
 
+For longer studies, use [configured corpus studies](docs/m1-corpus-studies.md).
+They add balanced document sampling, per-domain scores, validation learning
+curves and a pinned local-data recipe for a narrow Python documentation/code pilot.
+
 ## Project map
 
 | Location | Purpose |
@@ -127,6 +131,7 @@ comparison, checkpoint scoring, and exact measurement definitions.
 | [docs/roadmap.md](docs/roadmap.md) | Milestones and the concrete next development task |
 | [docs/evaluation.md](docs/evaluation.md) | Fair baselines, controls and acceptance criteria |
 | [docs/m1-evaluation.md](docs/m1-evaluation.md) | Implemented M1 commands, data format and measurement limits |
+| [docs/m1-corpus-studies.md](docs/m1-corpus-studies.md) | Configurable longer studies, document coverage and pinned local data |
 | [docs/m1-verification.md](docs/m1-verification.md) | Thirty-run miniature study, validation and inconclusive results |
 | [docs/verification.md](docs/verification.md) | Recorded M0 checks and their limits |
 | [docs/references.md](docs/references.md) | Primary research and implementation sources |

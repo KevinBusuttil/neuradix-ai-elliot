@@ -37,6 +37,13 @@ runtime are unchanged. Baselines are Python-only experimental references.
 The [first recorded study](m1-verification.md) completed 30 miniature runs but
 did not establish a useful architectural advantage or task competence.
 
+[Configured corpus studies](m1-corpus-studies.md) now support balanced bounded
+training windows, evaluation across every held-out document, domain scores,
+validation learning curves and an attention-aware matrix-compute proxy. A pinned
+local recipe selects Python documentation and source for a narrow programming
+pilot. This advances M1 experimentation; broader language/coding evidence and full
+compute matching remain necessary before judging the architecture or moving to M2.
+
 The next task is a representative corpus study using predeclared budgets and
 multiple seeds. Tiny fixture runs validate the harness; they do not complete
 M1's scientific acceptance gate or justify advancing to M2. Full compute matching,

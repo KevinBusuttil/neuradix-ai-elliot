@@ -64,7 +64,7 @@ def read_records(path):
     with Path(path).open(encoding="utf-8") as handle:
         for line in handle:
             record = json.loads(line)
-            if record.get("format") not in ("elliot-m1-run-v1", "elliot-m1-study-run-v1"):
+            if record.get("format") not in ("elliot-m1-run-v1", "elliot-m1-study-run-v1", "elliot-m1-curriculum-run-v1"):
                 raise ValueError("unsupported run record")
             records.append(record)
     return records
@@ -74,7 +74,7 @@ def report(records, path):
     formats = {r["format"] for r in records}
     if len(formats) > 1:
         raise ValueError("report cannot mix legacy runs and windowed corpus studies")
-    if formats == {"elliot-m1-study-run-v1"}:
+    if formats in ({"elliot-m1-study-run-v1"}, {"elliot-m1-curriculum-run-v1"}):
         from .study import report_study
         return report_study(records, path)
     groups = defaultdict(list)
@@ -233,7 +233,7 @@ def run_suite(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    study = commands.add_parser("study", help="configured corpus-only training and document-wide sampled evaluation")
+    study = commands.add_parser("study", help="configured corpus or mixed-curriculum training and held-out evaluation")
     study.add_argument("--config", type=Path, required=True)
     study.add_argument("--manifest", type=Path, required=True)
     study.add_argument("--output", type=Path, required=True)

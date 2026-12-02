@@ -1,0 +1,138 @@
+{
+  "format": "elliot-study-v2",
+  "label": "curriculum-control-v1",
+  "models": [
+    {
+      "name": "elliot-r2",
+      "spec": {
+        "family": "elliot",
+        "hidden": 64,
+        "embedding": 32,
+        "depth": 2,
+        "window": 16,
+        "context": 128,
+        "feedforward": 64
+      }
+    },
+    {
+      "name": "gru",
+      "spec": {
+        "family": "gru",
+        "hidden": 58,
+        "embedding": 32,
+        "depth": 2,
+        "window": 16,
+        "context": 128,
+        "feedforward": 64
+      }
+    },
+    {
+      "name": "transformer",
+      "spec": {
+        "family": "transformer",
+        "hidden": 42,
+        "embedding": 16,
+        "depth": 2,
+        "window": 16,
+        "context": 128,
+        "feedforward": 128
+      }
+    }
+  ],
+  "reference_model": "elliot-r2",
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "budget_kinds": [
+    "parameters"
+  ],
+  "training": {
+    "reference_targets": 32768,
+    "chunk_targets": 64,
+    "sequence_targets": 64,
+    "learning_rate": 0.003,
+    "curve_fractions": [
+      0.5,
+      1.0
+    ]
+  },
+  "evaluation": {
+    "window_targets": 128,
+    "windows_per_document": 4,
+    "warmup_targets": 32,
+    "seed": 29,
+    "task_samples": 1
+  },
+  "measurement": {
+    "prompt_lengths": [
+      128,
+      512
+    ],
+    "generated_bytes": 16,
+    "repeats": 3
+  },
+  "limits": {
+    "worker_seconds": 300,
+    "total_seconds": 3600
+  },
+  "curriculum": {
+    "format": "elliot-curriculum-v1",
+    "seed": 43,
+    "train_examples_per_length": 16,
+    "evaluation_examples_per_length": 8,
+    "tasks": [
+      {
+        "name": "copy",
+        "train_lengths": [
+          2,
+          4
+        ],
+        "extrapolation_lengths": [
+          8
+        ]
+      },
+      {
+        "name": "reverse",
+        "train_lengths": [
+          2,
+          4
+        ],
+        "extrapolation_lengths": [
+          8
+        ]
+      },
+      {
+        "name": "recall",
+        "train_lengths": [
+          8,
+          16
+        ],
+        "extrapolation_lengths": [
+          48
+        ]
+      },
+      {
+        "name": "arithmetic",
+        "train_lengths": [
+          2
+        ],
+        "extrapolation_lengths": [
+          3
+        ]
+      },
+      {
+        "name": "code_affine",
+        "train_lengths": [
+          1
+        ],
+        "extrapolation_lengths": [
+          2
+        ]
+      }
+    ],
+    "task_sequences_per_corpus_window": 0,
+    "generation_limit": 64
+  }
+}

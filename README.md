@@ -120,6 +120,8 @@ comparison, checkpoint scoring, and exact measurement definitions.
 For longer studies, use [configured corpus studies](docs/m1-corpus-studies.md).
 They add balanced document sampling, per-domain scores, validation learning
 curves and a pinned local-data recipe for a narrow Python documentation/code pilot.
+The [30-run pilot results](docs/m1-corpus-verification.md) show held-out byte
+learning but no demonstrated efficiency advantage; M1 research remains open.
 
 ## Project map
 
@@ -133,6 +135,7 @@ curves and a pinned local-data recipe for a narrow Python documentation/code pil
 | [docs/m1-evaluation.md](docs/m1-evaluation.md) | Implemented M1 commands, data format and measurement limits |
 | [docs/m1-corpus-studies.md](docs/m1-corpus-studies.md) | Configurable longer studies, document coverage and pinned local data |
 | [docs/m1-verification.md](docs/m1-verification.md) | Thirty-run miniature study, validation and inconclusive results |
+| [docs/m1-corpus-verification.md](docs/m1-corpus-verification.md) | Thirty-run CPython pilot, measured learning and baseline comparison |
 | [docs/verification.md](docs/verification.md) | Recorded M0 checks and their limits |
 | [docs/references.md](docs/references.md) | Primary research and implementation sources |
 | [AGENTS.md](AGENTS.md) | Project guidance for future development sessions |
@@ -142,9 +145,10 @@ curves and a pinned local-data recipe for a narrow Python documentation/code pil
 
 ## Next research step
 
-Use the **M1 evaluation harness** on representative, documented text with larger
-predeclared training budgets. The current harness includes parameter matching
-and a separate dense-linear compute proxy; the latter does not match full FLOPs.
+Broaden the **M1 corpus study** beyond the narrow programming pilot, with larger
+predeclared training budgets and separately evaluated task training. The harness
+includes parameter matching and a separate attention-aware matrix-compute proxy;
+the latter does not match full FLOPs.
 Repeated quality/memory/latency evidence is required before advancing to adaptive
 computation or increasing scale. See [the implementation roadmap](docs/roadmap.md).
 

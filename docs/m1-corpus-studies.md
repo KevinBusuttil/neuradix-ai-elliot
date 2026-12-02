@@ -163,6 +163,11 @@ and end-to-end command/report behavior. CI runs a small authored-data study and
 checks a newly produced Elliot checkpoint against Rust. The public corpus is not
 downloaded in CI.
 
+The first pinned public-source pilot completed all 30 runs. See
+[the verification and results](m1-corpus-verification.md) for source identities,
+individual machine-readable records and the measured comparison. Held-out byte
+learning improved, but an overall efficiency advantage was not demonstrated.
+
 This increment remains M1. Broader corpora, larger and better-tuned candidates,
 executable coding tasks, stronger duplicate detection, full compute accounting
 and measurements on target hardware remain open before any claim of superiority
